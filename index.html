@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; connect-src 'self';" />
+  <title>EnerLab Industrial – Electricidad Industrial TECSUP · Edición estudiante 1.0.0</title>
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/theme-dark.css" />
+  <link rel="stylesheet" href="./assets/css/theme-light.css" />
+  <link rel="stylesheet" href="./assets/css/layout.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/scada.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Saltar al contenido principal</a>
+  <div id="app-shell" class="app-shell home-mode">
+    <aside id="app-sidebar" class="sidebar" aria-label="Menú lateral"></aside>
+    <div class="drawer-backdrop" data-action="close-mobile-menu" aria-hidden="true"></div>
+    <header id="app-topbar" class="topbar"></header>
+    <main id="app-main" class="main-content" tabindex="-1"></main>
+  </div>
+  <div id="app-modal"></div>
+  <div id="app-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>
