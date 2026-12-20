@@ -1,0 +1,938 @@
+{
+  "schemaVersion": "1.0.0",
+  "plantId": "textil",
+  "configVersion": "0.1.0",
+  "name": "Planta Textil",
+  "status": "habilitada",
+  "fictitious": true,
+  "grid": {
+    "f_Hz": 60,
+    "vPrimary_kV": 22.9,
+    "model": "rigida",
+    "thevenin": {
+      "scc_MVA": 200,
+      "xr": 10
+    }
+  },
+  "transformer": {
+    "id": "T1",
+    "branch": "T1",
+    "sn_kVA": 1000,
+    "v1_kV": 22.9,
+    "v2_V": 380,
+    "uk_pct": 5.5,
+    "r_pct": 1.1,
+    "pNoLoad_kW": 1.8,
+    "qMagnetizing_kvar": 0,
+    "tap_pct": 0
+  },
+  "network": {
+    "nodes": [
+      {
+        "id": "RED",
+        "name": "Red pública (equivalente)",
+        "side": "MT"
+      },
+      {
+        "id": "MT",
+        "name": "Barra MT 22,9 kV",
+        "side": "MT"
+      },
+      {
+        "id": "T1P",
+        "name": "T1 bornes primarios",
+        "side": "MT"
+      },
+      {
+        "id": "T1S",
+        "name": "T1 bornes secundarios",
+        "side": "BT"
+      },
+      {
+        "id": "TG",
+        "name": "Barra tablero general TG (380 V)",
+        "side": "BT"
+      },
+      {
+        "id": "B-A01",
+        "name": "Barra A01 · Hilandería (VFD)",
+        "side": "BT"
+      },
+      {
+        "id": "B-A02",
+        "name": "Barra A02 · Tejeduría (telares)",
+        "side": "BT"
+      },
+      {
+        "id": "B-A03",
+        "name": "Barra A03 · Tintorería",
+        "side": "BT"
+      },
+      {
+        "id": "B-A04",
+        "name": "Barra A04 · Acabado y ramas",
+        "side": "BT"
+      },
+      {
+        "id": "B-A05",
+        "name": "Barra A05 · Aire comprimido telares",
+        "side": "BT"
+      },
+      {
+        "id": "B-A06",
+        "name": "Barra A06 · Climatización y aux.",
+        "side": "BT"
+      }
+    ],
+    "branches": [
+      {
+        "id": "B-RED",
+        "from": "RED",
+        "to": "MT",
+        "kind": "red"
+      },
+      {
+        "id": "B-QMT",
+        "from": "MT",
+        "to": "T1P",
+        "kind": "enlace",
+        "breaker": "Q-MT"
+      },
+      {
+        "id": "T1",
+        "from": "T1P",
+        "to": "T1S",
+        "kind": "transformador"
+      },
+      {
+        "id": "B-QBT",
+        "from": "T1S",
+        "to": "TG",
+        "kind": "enlace",
+        "breaker": "Q-BT"
+      },
+      {
+        "id": "L-A01",
+        "name": "Alimentador A01 – Hilandería (continuas con variador)",
+        "from": "TG",
+        "to": "B-A01",
+        "kind": "alimentador",
+        "breaker": "Q-A01",
+        "r_ohm": 0.0035,
+        "x_ohm": 0.002,
+        "iMax_A": 550
+      },
+      {
+        "id": "L-A02",
+        "name": "Alimentador A02 – Tejeduría (telares automáticos)",
+        "from": "TG",
+        "to": "B-A02",
+        "kind": "alimentador",
+        "breaker": "Q-A02",
+        "r_ohm": 0.0045,
+        "x_ohm": 0.0022,
+        "iMax_A": 420
+      },
+      {
+        "id": "L-A03",
+        "name": "Alimentador A03 – Tintorería (bombas de teñido)",
+        "from": "TG",
+        "to": "B-A03",
+        "kind": "alimentador",
+        "breaker": "Q-A03",
+        "r_ohm": 0.0065,
+        "x_ohm": 0.0028,
+        "iMax_A": 250
+      },
+      {
+        "id": "L-A04",
+        "name": "Alimentador A04 – Acabado y ramas tensoras",
+        "from": "TG",
+        "to": "B-A04",
+        "kind": "alimentador",
+        "breaker": "Q-A04",
+        "r_ohm": 0.0072,
+        "x_ohm": 0.003,
+        "iMax_A": 220
+      },
+      {
+        "id": "L-A05",
+        "name": "Alimentador A05 – Aire comprimido para telares",
+        "from": "TG",
+        "to": "B-A05",
+        "kind": "alimentador",
+        "breaker": "Q-A05",
+        "r_ohm": 0.006,
+        "x_ohm": 0.0026,
+        "iMax_A": 250
+      },
+      {
+        "id": "L-A06",
+        "name": "Alimentador A06 – Climatización húmeda y auxiliares",
+        "from": "TG",
+        "to": "B-A06",
+        "kind": "alimentador",
+        "breaker": "Q-A06",
+        "r_ohm": 0.0055,
+        "x_ohm": 0.0024,
+        "iMax_A": 280
+      }
+    ]
+  },
+  "breakers": [
+    {
+      "id": "Q-MT",
+      "name": "Interruptor de MT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BT",
+      "name": "Interruptor general BT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A01",
+      "name": "Interruptor alimentador A01",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A02",
+      "name": "Interruptor alimentador A02",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A03",
+      "name": "Interruptor alimentador A03",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A04",
+      "name": "Interruptor alimentador A04",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A05",
+      "name": "Interruptor alimentador A05",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A06",
+      "name": "Interruptor alimentador A06",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BC",
+      "name": "Interruptor del banco de condensadores",
+      "normal": "cerrado"
+    }
+  ],
+  "meters": [
+    {
+      "id": "PM-00",
+      "name": "Tablero General (TG)",
+      "branch": "B-QBT",
+      "end": "to",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-01",
+      "name": "Hilandería (VFD)",
+      "branch": "L-A01",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-02",
+      "name": "Tejeduría (telares)",
+      "branch": "L-A02",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-03",
+      "name": "Tintorería",
+      "branch": "L-A03",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-04",
+      "name": "Acabado y ramas",
+      "branch": "L-A04",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-05",
+      "name": "Aire comprimido",
+      "branch": "L-A05",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-06",
+      "name": "Climatización y aux.",
+      "branch": "L-A06",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "SUM-MT",
+      "name": "Suministro equivalente MT (calculado)",
+      "branch": "B-QMT",
+      "end": "from",
+      "voltageRef": "bus",
+      "visible": false
+    }
+  ],
+  "capacitorBank": {
+    "id": "BC1",
+    "name": "Banco de condensadores 250 kvar (380 V)",
+    "bus": "TG",
+    "breaker": "Q-BC",
+    "steps": 10,
+    "stepKvar": 25,
+    "vRated_V": 380,
+    "controller": {
+      "mode": "manual",
+      "targetPf": 0.96,
+      "meter": "PM-00",
+      "deadband_kvar": 15,
+      "dwell_s": 30,
+      "reconnectLockout_s": 180
+    }
+  },
+  "startMethods": {
+    "directo": {
+      "name": "Arranque directo",
+      "kI": 6,
+      "pf": 0.3,
+      "duration_s": 5
+    },
+    "estrella-triangulo": {
+      "name": "Estrella-triángulo",
+      "kI": 2,
+      "pf": 0.35,
+      "duration_s": 6
+    },
+    "arrancador-suave": {
+      "name": "Arrancador suave",
+      "kI": 3,
+      "pf": 0.4,
+      "duration_s": 10
+    },
+    "variador": {
+      "name": "Variador de frecuencia",
+      "kI": 1,
+      "pf": 0.9,
+      "duration_s": 15
+    }
+  },
+  "loads": [
+    {
+      "id": "A01-H1",
+      "name": "Continua de hilar VFD 1",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.88,
+      "etaN": 0.94,
+      "p0Factor": 0.48,
+      "q0Factor": 0.52,
+      "start": "variador",
+      "process": "hilado"
+    },
+    {
+      "id": "A01-H2",
+      "name": "Continua de hilar VFD 2",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.88,
+      "etaN": 0.94,
+      "p0Factor": 0.48,
+      "q0Factor": 0.52,
+      "start": "variador",
+      "process": "hilado"
+    },
+    {
+      "id": "A01-H3",
+      "name": "Continua de hilar VFD 3",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.88,
+      "etaN": 0.94,
+      "p0Factor": 0.48,
+      "q0Factor": 0.52,
+      "start": "variador",
+      "process": "hilado"
+    },
+    {
+      "id": "A01-H4",
+      "name": "Continua de hilar VFD 4",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.88,
+      "etaN": 0.94,
+      "p0Factor": 0.48,
+      "q0Factor": 0.52,
+      "start": "variador",
+      "process": "hilado"
+    },
+    {
+      "id": "A01-H5",
+      "name": "Continua de hilar VFD 5",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.88,
+      "etaN": 0.94,
+      "p0Factor": 0.48,
+      "q0Factor": 0.52,
+      "start": "variador",
+      "process": "hilado"
+    },
+    {
+      "id": "A01-H6",
+      "name": "Continua de hilar VFD 6",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.88,
+      "etaN": 0.94,
+      "p0Factor": 0.48,
+      "q0Factor": 0.52,
+      "start": "variador",
+      "process": "hilado"
+    },
+    {
+      "id": "A02-T1",
+      "name": "Telar automático neumático 1",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T2",
+      "name": "Telar automático neumático 2",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T3",
+      "name": "Telar automático neumático 3",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T4",
+      "name": "Telar automático neumático 4",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T5",
+      "name": "Telar automático neumático 5",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T6",
+      "name": "Telar automático neumático 6",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T7",
+      "name": "Telar automático neumático 7",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T8",
+      "name": "Telar automático neumático 8",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T9",
+      "name": "Telar automático neumático 9",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A02-T10",
+      "name": "Telar automático neumático 10",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "tejido"
+    },
+    {
+      "id": "A03-TN1",
+      "name": "Autoclave / bomba de teñido VFD 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.85,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "tenido"
+    },
+    {
+      "id": "A03-TN2",
+      "name": "Autoclave / bomba de teñido VFD 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.85,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "tenido"
+    },
+    {
+      "id": "A03-TN3",
+      "name": "Jigger de tintorería 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.85,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "tenido"
+    },
+    {
+      "id": "A03-TN4",
+      "name": "Jigger de tintorería 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.85,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "tenido"
+    },
+    {
+      "id": "A04-AC1",
+      "name": "Rama tensora y secado 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "acabado"
+    },
+    {
+      "id": "A04-AC2",
+      "name": "Rama tensora y secado 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "acabado"
+    },
+    {
+      "id": "A04-AC3",
+      "name": "Calandra y sanforizado 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "acabado"
+    },
+    {
+      "id": "A04-AC4",
+      "name": "Calandra y sanforizado 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "acabado"
+    },
+    {
+      "id": "A05-C1",
+      "name": "Compresor aire telares 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 45,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "aire-telares"
+    },
+    {
+      "id": "A05-C2",
+      "name": "Compresor aire telares 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 45,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "aire-telares"
+    },
+    {
+      "id": "A06-CL1",
+      "name": "Climatizador humidificador nave 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "climatizacion"
+    },
+    {
+      "id": "A06-CL2",
+      "name": "Climatizador humidificador nave 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "climatizacion"
+    },
+    {
+      "id": "A06-CL3",
+      "name": "Climatizador humidificador nave 3",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "climatizacion"
+    },
+    {
+      "id": "A06-CL4",
+      "name": "Climatizador humidificador nave 4",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "climatizacion"
+    },
+    {
+      "id": "A06-AUX",
+      "name": "Alumbrado textil, inspección y auxiliares",
+      "feeder": "L-A06",
+      "kind": "agregada",
+      "pCon_kW": 75,
+      "pf": 0.95,
+      "etaN": null,
+      "model": "P",
+      "process": "servicios"
+    }
+  ],
+  "processes": [
+    {
+      "id": "hilado",
+      "name": "Hilandería (VFD)",
+      "critical": true
+    },
+    {
+      "id": "tejido",
+      "name": "Tejeduría (telares)",
+      "critical": true
+    },
+    {
+      "id": "tenido",
+      "name": "Tintorería",
+      "critical": true
+    },
+    {
+      "id": "acabado",
+      "name": "Acabado y ramas",
+      "critical": true
+    },
+    {
+      "id": "aire-telares",
+      "name": "Aire comprimido telares",
+      "critical": false
+    },
+    {
+      "id": "climatizacion",
+      "name": "Climatización húmeda",
+      "critical": false
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios auxiliares",
+      "critical": false
+    }
+  ],
+  "production": {
+    "unit": "m",
+    "capacity_per_h": 1200,
+    "rule": "min-disponibilidad-critica"
+  },
+  "shifts": [
+    {
+      "id": "turno-1",
+      "start": "00:00",
+      "end": "08:00"
+    },
+    {
+      "id": "turno-2",
+      "start": "08:00",
+      "end": "16:00"
+    },
+    {
+      "id": "turno-3",
+      "start": "16:00",
+      "end": "24:00"
+    }
+  ],
+  "environment": {
+    "climate": "Templado húmedo costero",
+    "tempMean_C": 22,
+    "tempAmp_C": 4,
+    "tempMinHour": 5,
+    "tempDrift_C": 1.1,
+    "tempRefLow_C": 16,
+    "tempRefSpan_C": 12
+  },
+  "profile": {
+    "stopLabel": "Cambio de lote de teñido y limpieza",
+    "stopWindows": {
+      "laborable": [
+        [
+          14,
+          15
+        ],
+        [
+          22,
+          23
+        ]
+      ],
+      "sabado": [],
+      "domingo": []
+    },
+    "schedule": {
+      "laborable": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 750
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 1080
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 920
+        }
+      ],
+      "sabado": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 800
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 700
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 0
+        }
+      ],
+      "domingo": [
+        {
+          "fromHour": 0,
+          "toHour": 24,
+          "rate_per_h": 0
+        }
+      ]
+    },
+    "processes": {
+      "hilado": {
+        "kind": "production",
+        "xBase": 0.58,
+        "xSpan": 0.34
+      },
+      "tejido": {
+        "kind": "production",
+        "xBase": 0.62,
+        "xSpan": 0.3
+      },
+      "tenido": {
+        "kind": "batch",
+        "xBase": 0.52,
+        "xProd": 0.24,
+        "xWave": 0.16,
+        "cyclePeriod_s": 3000,
+        "phaseOffset_s": 500
+      },
+      "acabado": {
+        "kind": "production",
+        "xBase": 0.6,
+        "xSpan": 0.3
+      },
+      "aire-telares": {
+        "kind": "air",
+        "minUnits": 1,
+        "secondThreshold": 0.55,
+        "xBase": 0.55,
+        "xProd": 0.28,
+        "xIdle": 0.25,
+        "dutyAmp": 0.1,
+        "cyclePeriod_s": 900
+      },
+      "climatizacion": {
+        "kind": "ventilation",
+        "minUnits": 1,
+        "affinity": true,
+        "affinityExp": 2.2,
+        "xBase": 0.44,
+        "xTemp": 0.26,
+        "xAct": 0.22
+      },
+      "servicios": {
+        "kind": "auxiliary",
+        "uBase": 0.36,
+        "uAct": 0.42,
+        "uTemp": 0.1,
+        "idleActivity": 0.15
+      }
+    }
+  },
+  "limits": {
+    "warn_pct": 90,
+    "overloadAbove_pct": 100,
+    "overloadDelay_s": 300,
+    "severeUndervoltage_pu": 0.7,
+    "undervoltage_pu": 0.95,
+    "overvoltage_pu": 1.05
+  },
+  "solver": {
+    "tol_pu": 0.000001,
+    "maxIter": 50
+  },
+  "initialState": {
+    "loadState": "apagado",
+    "x": 1,
+    "u": 1,
+    "bankSteps": 0
+  }
+}

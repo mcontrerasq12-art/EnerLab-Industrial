@@ -1,0 +1,831 @@
+{
+  "schemaVersion": "1.0.0",
+  "plantId": "minera",
+  "configVersion": "0.1.0",
+  "name": "Planta Minera",
+  "status": "habilitada",
+  "fictitious": true,
+  "grid": {
+    "f_Hz": 60,
+    "vPrimary_kV": 22.9,
+    "model": "rigida",
+    "thevenin": {
+      "scc_MVA": 400,
+      "xr": 12
+    }
+  },
+  "transformer": {
+    "id": "T1",
+    "branch": "T1",
+    "sn_kVA": 4000,
+    "v1_kV": 22.9,
+    "v2_V": 690,
+    "uk_pct": 7,
+    "r_pct": 0.85,
+    "pNoLoad_kW": 5.5,
+    "qMagnetizing_kvar": 0,
+    "tap_pct": 0
+  },
+  "network": {
+    "nodes": [
+      {
+        "id": "RED",
+        "name": "Red pública (equivalente)",
+        "side": "MT"
+      },
+      {
+        "id": "MT",
+        "name": "Barra MT 22,9 kV",
+        "side": "MT"
+      },
+      {
+        "id": "T1P",
+        "name": "T1 bornes primarios",
+        "side": "MT"
+      },
+      {
+        "id": "T1S",
+        "name": "T1 bornes secundarios",
+        "side": "BT"
+      },
+      {
+        "id": "TG",
+        "name": "Barra tablero general TG (690 V)",
+        "side": "BT"
+      },
+      {
+        "id": "B-A01",
+        "name": "Barra A01 · Chancado",
+        "side": "BT"
+      },
+      {
+        "id": "B-A02",
+        "name": "Barra A02 · Molienda concentradora",
+        "side": "BT"
+      },
+      {
+        "id": "B-A03",
+        "name": "Barra A03 · Bombeo y drenaje crítico",
+        "side": "BT"
+      },
+      {
+        "id": "B-A04",
+        "name": "Barra A04 · Ventilación interior mina",
+        "side": "BT"
+      },
+      {
+        "id": "B-A05",
+        "name": "Barra A05 · Flotación y espesadores",
+        "side": "BT"
+      },
+      {
+        "id": "B-A06",
+        "name": "Barra A06 · Fajas y servicios mina",
+        "side": "BT"
+      }
+    ],
+    "branches": [
+      {
+        "id": "B-RED",
+        "from": "RED",
+        "to": "MT",
+        "kind": "red"
+      },
+      {
+        "id": "B-QMT",
+        "from": "MT",
+        "to": "T1P",
+        "kind": "enlace",
+        "breaker": "Q-MT"
+      },
+      {
+        "id": "T1",
+        "from": "T1P",
+        "to": "T1S",
+        "kind": "transformador"
+      },
+      {
+        "id": "B-QBT",
+        "from": "T1S",
+        "to": "TG",
+        "kind": "enlace",
+        "breaker": "Q-BT"
+      },
+      {
+        "id": "L-A01",
+        "name": "Alimentador A01 – Chancado primario y secundario",
+        "from": "TG",
+        "to": "B-A01",
+        "kind": "alimentador",
+        "breaker": "Q-A01",
+        "r_ohm": 0.0025,
+        "x_ohm": 0.002,
+        "iMax_A": 1050
+      },
+      {
+        "id": "L-A02",
+        "name": "Alimentador A02 – Molienda de concentradora",
+        "from": "TG",
+        "to": "B-A02",
+        "kind": "alimentador",
+        "breaker": "Q-A02",
+        "r_ohm": 0.0022,
+        "x_ohm": 0.0018,
+        "iMax_A": 1250
+      },
+      {
+        "id": "L-A03",
+        "name": "Alimentador A03 – Bombeo de pulpa y drenaje crítico",
+        "from": "TG",
+        "to": "B-A03",
+        "kind": "alimentador",
+        "breaker": "Q-A03",
+        "r_ohm": 0.0032,
+        "x_ohm": 0.0024,
+        "iMax_A": 850
+      },
+      {
+        "id": "L-A04",
+        "name": "Alimentador A04 – Ventilación principal de mina",
+        "from": "TG",
+        "to": "B-A04",
+        "kind": "alimentador",
+        "breaker": "Q-A04",
+        "r_ohm": 0.004,
+        "x_ohm": 0.0028,
+        "iMax_A": 620
+      },
+      {
+        "id": "L-A05",
+        "name": "Alimentador A05 – Celdas de flotación y espesadores",
+        "from": "TG",
+        "to": "B-A05",
+        "kind": "alimentador",
+        "breaker": "Q-A05",
+        "r_ohm": 0.0055,
+        "x_ohm": 0.003,
+        "iMax_A": 400
+      },
+      {
+        "id": "L-A06",
+        "name": "Alimentador A06 – Fajas, talleres y campamento auxiliar",
+        "from": "TG",
+        "to": "B-A06",
+        "kind": "alimentador",
+        "breaker": "Q-A06",
+        "r_ohm": 0.0048,
+        "x_ohm": 0.0026,
+        "iMax_A": 450
+      }
+    ]
+  },
+  "breakers": [
+    {
+      "id": "Q-MT",
+      "name": "Interruptor de MT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BT",
+      "name": "Interruptor general BT (690 V)",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A01",
+      "name": "Interruptor alimentador A01",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A02",
+      "name": "Interruptor alimentador A02",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A03",
+      "name": "Interruptor alimentador A03",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A04",
+      "name": "Interruptor alimentador A04",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A05",
+      "name": "Interruptor alimentador A05",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A06",
+      "name": "Interruptor alimentador A06",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BC",
+      "name": "Interruptor del banco de condensadores",
+      "normal": "cerrado"
+    }
+  ],
+  "meters": [
+    {
+      "id": "PM-00",
+      "name": "Tablero General (TG 690 V)",
+      "branch": "B-QBT",
+      "end": "to",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-01",
+      "name": "Chancado",
+      "branch": "L-A01",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-02",
+      "name": "Molienda concentradora",
+      "branch": "L-A02",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-03",
+      "name": "Bombeo y drenaje crítico",
+      "branch": "L-A03",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-04",
+      "name": "Ventilación interior mina",
+      "branch": "L-A04",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-05",
+      "name": "Flotación y espesadores",
+      "branch": "L-A05",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-06",
+      "name": "Fajas y servicios mina",
+      "branch": "L-A06",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "SUM-MT",
+      "name": "Suministro equivalente MT (calculado)",
+      "branch": "B-QMT",
+      "end": "from",
+      "voltageRef": "bus",
+      "visible": false
+    }
+  ],
+  "capacitorBank": {
+    "id": "BC1",
+    "name": "Banco de condensadores 1 200 kvar (690 V)",
+    "bus": "TG",
+    "breaker": "Q-BC",
+    "steps": 12,
+    "stepKvar": 100,
+    "vRated_V": 690,
+    "controller": {
+      "mode": "manual",
+      "targetPf": 0.96,
+      "meter": "PM-00",
+      "deadband_kvar": 50,
+      "dwell_s": 30,
+      "reconnectLockout_s": 180
+    }
+  },
+  "startMethods": {
+    "directo": {
+      "name": "Arranque directo",
+      "kI": 6,
+      "pf": 0.3,
+      "duration_s": 5
+    },
+    "estrella-triangulo": {
+      "name": "Estrella-triángulo",
+      "kI": 2,
+      "pf": 0.35,
+      "duration_s": 6
+    },
+    "arrancador-suave": {
+      "name": "Arrancador suave",
+      "kI": 3,
+      "pf": 0.4,
+      "duration_s": 10
+    },
+    "variador": {
+      "name": "Variador de frecuencia",
+      "kI": 1,
+      "pf": 0.9,
+      "duration_s": 15
+    }
+  },
+  "loads": [
+    {
+      "id": "A01-CH1",
+      "name": "Chancadora primaria de quijadas",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 355,
+      "pfN": 0.88,
+      "etaN": 0.96,
+      "p0Factor": 0.45,
+      "q0Factor": 0.52,
+      "start": "arrancador-suave",
+      "process": "chancado"
+    },
+    {
+      "id": "A01-CH2",
+      "name": "Chancadora cónica secundaria",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 355,
+      "pfN": 0.88,
+      "etaN": 0.96,
+      "p0Factor": 0.45,
+      "q0Factor": 0.52,
+      "start": "arrancador-suave",
+      "process": "chancado"
+    },
+    {
+      "id": "A02-MG1",
+      "name": "Molino de bolas concentradora 1",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 450,
+      "pfN": 0.89,
+      "etaN": 0.965,
+      "p0Factor": 0.44,
+      "q0Factor": 0.5,
+      "start": "arrancador-suave",
+      "process": "molienda"
+    },
+    {
+      "id": "A02-MG2",
+      "name": "Molino de bolas concentradora 2",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 450,
+      "pfN": 0.89,
+      "etaN": 0.965,
+      "p0Factor": 0.44,
+      "q0Factor": 0.5,
+      "start": "arrancador-suave",
+      "process": "molienda"
+    },
+    {
+      "id": "A03-BD1",
+      "name": "Bomba de drenaje crítico nivel 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "bombeo-drenaje"
+    },
+    {
+      "id": "A03-BD2",
+      "name": "Bomba de drenaje crítico nivel 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "bombeo-drenaje"
+    },
+    {
+      "id": "A03-BP1",
+      "name": "Bomba de pulpa hidrociclones 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "bombeo-drenaje"
+    },
+    {
+      "id": "A03-BP2",
+      "name": "Bomba de pulpa hidrociclones 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "bombeo-drenaje"
+    },
+    {
+      "id": "A04-VM1",
+      "name": "Ventilador principal interior mina 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion-mina"
+    },
+    {
+      "id": "A04-VM2",
+      "name": "Ventilador principal interior mina 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion-mina"
+    },
+    {
+      "id": "A04-VM3",
+      "name": "Ventilador extractor galería 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion-mina"
+    },
+    {
+      "id": "A04-VM4",
+      "name": "Ventilador extractor galería 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion-mina"
+    },
+    {
+      "id": "A05-FL1",
+      "name": "Banco de celdas de flotación 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "flotacion"
+    },
+    {
+      "id": "A05-FL2",
+      "name": "Banco de celdas de flotación 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "flotacion"
+    },
+    {
+      "id": "A05-FL3",
+      "name": "Banco de celdas de flotación 3",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "flotacion"
+    },
+    {
+      "id": "A05-FL4",
+      "name": "Banco de celdas de flotación 4",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "flotacion"
+    },
+    {
+      "id": "A05-ES1",
+      "name": "Espesador de relaves 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "flotacion"
+    },
+    {
+      "id": "A05-ES2",
+      "name": "Espesador de concentrado 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "flotacion"
+    },
+    {
+      "id": "A06-FJ1",
+      "name": "Faja overland mineral grueso 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "fajas"
+    },
+    {
+      "id": "A06-FJ2",
+      "name": "Faja overland mineral grueso 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "fajas"
+    },
+    {
+      "id": "A06-FJ3",
+      "name": "Faja alimentación molinos 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "fajas"
+    },
+    {
+      "id": "A06-FJ4",
+      "name": "Faja alimentación molinos 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "fajas"
+    },
+    {
+      "id": "A06-AUX",
+      "name": "Talleres, alumbrado y campamento auxiliar",
+      "feeder": "L-A06",
+      "kind": "agregada",
+      "pCon_kW": 200,
+      "pf": 0.95,
+      "etaN": null,
+      "model": "P",
+      "process": "servicios"
+    }
+  ],
+  "processes": [
+    {
+      "id": "chancado",
+      "name": "Chancado",
+      "critical": true
+    },
+    {
+      "id": "molienda",
+      "name": "Molienda concentradora",
+      "critical": true
+    },
+    {
+      "id": "bombeo-drenaje",
+      "name": "Bombeo y drenaje crítico",
+      "critical": true
+    },
+    {
+      "id": "ventilacion-mina",
+      "name": "Ventilación interior mina",
+      "critical": true
+    },
+    {
+      "id": "flotacion",
+      "name": "Flotación y espesadores",
+      "critical": false
+    },
+    {
+      "id": "fajas",
+      "name": "Fajas transportadoras",
+      "critical": false
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios y campamento",
+      "critical": false
+    }
+  ],
+  "production": {
+    "unit": "t",
+    "capacity_per_h": 250,
+    "rule": "min-disponibilidad-critica"
+  },
+  "shifts": [
+    {
+      "id": "turno-1",
+      "start": "00:00",
+      "end": "08:00"
+    },
+    {
+      "id": "turno-2",
+      "start": "08:00",
+      "end": "16:00"
+    },
+    {
+      "id": "turno-3",
+      "start": "16:00",
+      "end": "24:00"
+    }
+  ],
+  "environment": {
+    "climate": "Andino de altura",
+    "tempMean_C": 10,
+    "tempAmp_C": 6,
+    "tempMinHour": 5,
+    "tempDrift_C": 1.2,
+    "tempRefLow_C": 2,
+    "tempRefSpan_C": 16
+  },
+  "profile": {
+    "stopLabel": "Mantenimiento de chancado y molienda",
+    "stopWindows": {
+      "laborable": [
+        [
+          6,
+          7
+        ]
+      ],
+      "sabado": [],
+      "domingo": [
+        [
+          6,
+          14
+        ]
+      ]
+    },
+    "schedule": {
+      "laborable": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 180
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 225
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 205
+        }
+      ],
+      "sabado": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 200
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 210
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 185
+        }
+      ],
+      "domingo": [
+        {
+          "fromHour": 0,
+          "toHour": 24,
+          "rate_per_h": 155
+        }
+      ]
+    },
+    "processes": {
+      "chancado": {
+        "kind": "production",
+        "xBase": 0.44,
+        "xSpan": 0.34
+      },
+      "molienda": {
+        "kind": "production",
+        "xBase": 0.5,
+        "xSpan": 0.32
+      },
+      "bombeo-drenaje": {
+        "kind": "continuous",
+        "minUnits": 2,
+        "affinity": true,
+        "affinityExp": 2.1,
+        "xIdle": 0.52,
+        "xSpan": 0.34,
+        "xTemp": 0.02
+      },
+      "ventilacion-mina": {
+        "kind": "continuous",
+        "minUnits": 3,
+        "affinity": false,
+        "xIdle": 0.72,
+        "xSpan": 0.16,
+        "xTemp": 0.04
+      },
+      "flotacion": {
+        "kind": "production",
+        "minIdleUnits": 2,
+        "xBase": 0.48,
+        "xSpan": 0.36
+      },
+      "fajas": {
+        "kind": "production",
+        "xBase": 0.5,
+        "xSpan": 0.34
+      },
+      "servicios": {
+        "kind": "auxiliary",
+        "uBase": 0.5,
+        "uAct": 0.32,
+        "uTemp": 0.06,
+        "idleActivity": 0.45
+      }
+    }
+  },
+  "limits": {
+    "warn_pct": 90,
+    "overloadAbove_pct": 100,
+    "overloadDelay_s": 300,
+    "severeUndervoltage_pu": 0.7,
+    "undervoltage_pu": 0.95,
+    "overvoltage_pu": 1.05
+  },
+  "solver": {
+    "tol_pu": 0.000001,
+    "maxIter": 50
+  },
+  "initialState": {
+    "loadState": "apagado",
+    "x": 1,
+    "u": 1,
+    "bankSteps": 0
+  }
+}

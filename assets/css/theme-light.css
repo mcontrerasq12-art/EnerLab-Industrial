@@ -1,0 +1,39 @@
+/* EnerLab Industrial — Tema claro (ingeniería diurna, contraste AA) */
+[data-theme="light"] {
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-subtle: #e8eef5;
+  --bg-hover: #e2eaf3;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52637a;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+
+  --ok: #047857;
+  --ok-soft: rgba(4, 120, 87, 0.12);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.13);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.12);
+  --off: #475569;
+  --off-soft: rgba(71, 85, 105, 0.12);
+
+  --scada-bg: #f8fafc;
+  --scada-grid: #e2e8f0;
+  --scada-mt: #b45309;
+  --scada-bt: #0369a1;
+  --scada-ok: #047857;
+  --scada-off: #94a3b8;
+  --scada-trip: #dc2626;
+  --scada-card: #ffffff;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.12);
+}

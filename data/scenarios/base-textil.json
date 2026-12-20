@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "base-textil",
+  "plantId": "textil",
+  "plantConfigVersion": "0.1.0",
+  "title": "Operación base — Planta Textil (gestión de carga y eficiencia)",
+  "description": "Operación típica semanal de planta textil (1 000 kVA, 380 V): hilandería con variadores, tejeduría, tintorería por lotes, dos turnos los sábados y paro dominical.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260306,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "auto"
+    },
+    {
+      "path": "capacitorBank.controller.targetPf",
+      "value": 0.96
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "auto",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "base-minera",
+  "plantId": "minera",
+  "plantConfigVersion": "0.1.0",
+  "title": "Operación base — Planta Minera (operación continua 24/7)",
+  "description": "Operación minera continua 24/7 (4 000 kVA, 690 V) con drenaje y ventilación interior críticos permanentes y mantenimiento programado dominical de chancado/molienda (06:00–14:00).",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260305,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "auto"
+    },
+    {
+      "path": "capacitorBank.controller.targetPf",
+      "value": 0.96
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "auto",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    }
+  ]
+}

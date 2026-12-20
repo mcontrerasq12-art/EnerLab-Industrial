@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "base-lactea",
+  "plantId": "lactea",
+  "plantConfigVersion": "0.1.0",
+  "title": "Jornada base – Planta piloto láctea (perfil semanal completo)",
+  "description": "Escenario base provisional (D-11) con perfil horario diferenciado por calendario: laborables en tres turnos (7 500 / 9 500 / 8 500 L/h) con ventanas CIP (06:00, 14:00, 22:00), sábado reducido (6 500 / 6 500 / 4 000 L/h, CIP 14:00), domingo en paro productivo (0 L/h con refrigeración continua) y banco BC1 en modo automático.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20261219,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "auto"
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "auto"
+      }
+    }
+  ]
+}

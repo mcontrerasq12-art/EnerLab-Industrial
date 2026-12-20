@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "reto-cementera-arranques",
+  "plantId": "cementera",
+  "plantConfigVersion": "0.1.0",
+  "title": "Reto · Control de cargabilidad y arranques pesados",
+  "description": "La sección de molienda cementera (2 500 kVA, 480 V) opera con motores de 315 kW y 250 kW sin compensación inicial. Reduzca la cargabilidad del transformador T1 a un máximo del 92 %, mantenga la tensión en barras ≥ 0,955 pu y evite disparos por sobrecarga.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260304,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "manual"
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "manual",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    },
+    {
+      "t_s": 0,
+      "type": "bank.steps",
+      "target": "BC1",
+      "params": {
+        "steps": 0
+      }
+    }
+  ],
+  "challenge": {
+    "mode": "guiado",
+    "requires": [],
+    "objectives": [
+      {
+        "id": "obj-t1",
+        "label": "Cargabilidad máxima de T1 ≤ 92 %",
+        "metric": "maxT1Loading_pct",
+        "operator": "<=",
+        "value": 92
+      },
+      {
+        "id": "obj-fp",
+        "label": "FP medio equivalente PM-00 ≥ 0,95",
+        "metric": "pfMean_PM00",
+        "operator": ">=",
+        "value": 0.95
+      },
+      {
+        "id": "obj-v",
+        "label": "Tensión mínima en barras BT ≥ 0,955 pu",
+        "metric": "minBusVoltage_pu",
+        "operator": ">=",
+        "value": 0.955
+      },
+      {
+        "id": "obj-prod",
+        "label": "Producción real ≥ 1 690 t",
+        "metric": "productionActual",
+        "operator": ">=",
+        "value": 1690
+      },
+      {
+        "id": "obj-trips",
+        "label": "Cero disparos de protección",
+        "metric": "tripsCount",
+        "operator": "==",
+        "value": 0
+      }
+    ]
+  }
+}

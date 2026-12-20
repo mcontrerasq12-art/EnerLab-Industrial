@@ -1,0 +1,974 @@
+{
+  "schemaVersion": "1.0.0",
+  "plantId": "cervecera",
+  "configVersion": "0.1.0",
+  "name": "Planta Cervecera",
+  "status": "habilitada",
+  "fictitious": true,
+  "grid": {
+    "f_Hz": 60,
+    "vPrimary_kV": 22.9,
+    "model": "rigida",
+    "thevenin": {
+      "scc_MVA": 300,
+      "xr": 10
+    }
+  },
+  "transformer": {
+    "id": "T1",
+    "branch": "T1",
+    "sn_kVA": 2000,
+    "v1_kV": 22.9,
+    "v2_V": 440,
+    "uk_pct": 6,
+    "r_pct": 1,
+    "pNoLoad_kW": 3.2,
+    "qMagnetizing_kvar": 0,
+    "tap_pct": 0
+  },
+  "network": {
+    "nodes": [
+      {
+        "id": "RED",
+        "name": "Red pública (equivalente)",
+        "side": "MT"
+      },
+      {
+        "id": "MT",
+        "name": "Barra MT 22,9 kV",
+        "side": "MT"
+      },
+      {
+        "id": "T1P",
+        "name": "T1 bornes primarios",
+        "side": "MT"
+      },
+      {
+        "id": "T1S",
+        "name": "T1 bornes secundarios",
+        "side": "BT"
+      },
+      {
+        "id": "TG",
+        "name": "Barra tablero general TG (440 V)",
+        "side": "BT"
+      },
+      {
+        "id": "B-A01",
+        "name": "Barra A01 · Refrigeración y glicol",
+        "side": "BT"
+      },
+      {
+        "id": "B-A02",
+        "name": "Barra A02 · Molienda y cocción",
+        "side": "BT"
+      },
+      {
+        "id": "B-A03",
+        "name": "Barra A03 · Bombeo y filtrado",
+        "side": "BT"
+      },
+      {
+        "id": "B-A04",
+        "name": "Barra A04 · Embotellado",
+        "side": "BT"
+      },
+      {
+        "id": "B-A05",
+        "name": "Barra A05 · CO₂ y CIP",
+        "side": "BT"
+      },
+      {
+        "id": "B-A06",
+        "name": "Barra A06 · Agua, ventilación y aux.",
+        "side": "BT"
+      }
+    ],
+    "branches": [
+      {
+        "id": "B-RED",
+        "from": "RED",
+        "to": "MT",
+        "kind": "red"
+      },
+      {
+        "id": "B-QMT",
+        "from": "MT",
+        "to": "T1P",
+        "kind": "enlace",
+        "breaker": "Q-MT"
+      },
+      {
+        "id": "T1",
+        "from": "T1P",
+        "to": "T1S",
+        "kind": "transformador"
+      },
+      {
+        "id": "B-QBT",
+        "from": "T1S",
+        "to": "TG",
+        "kind": "enlace",
+        "breaker": "Q-BT"
+      },
+      {
+        "id": "L-A01",
+        "name": "Alimentador A01 – Refrigeración de bodegas y glicol",
+        "from": "TG",
+        "to": "B-A01",
+        "kind": "alimentador",
+        "breaker": "Q-A01",
+        "r_ohm": 0.0022,
+        "x_ohm": 0.0016,
+        "iMax_A": 1050
+      },
+      {
+        "id": "L-A02",
+        "name": "Alimentador A02 – Molienda de malta y cocción",
+        "from": "TG",
+        "to": "B-A02",
+        "kind": "alimentador",
+        "breaker": "Q-A02",
+        "r_ohm": 0.0032,
+        "x_ohm": 0.002,
+        "iMax_A": 680
+      },
+      {
+        "id": "L-A03",
+        "name": "Alimentador A03 – Bombeo de mosto y filtrado",
+        "from": "TG",
+        "to": "B-A03",
+        "kind": "alimentador",
+        "breaker": "Q-A03",
+        "r_ohm": 0.0045,
+        "x_ohm": 0.0022,
+        "iMax_A": 420
+      },
+      {
+        "id": "L-A04",
+        "name": "Alimentador A04 – Embotellado y pasteurización",
+        "from": "TG",
+        "to": "B-A04",
+        "kind": "alimentador",
+        "breaker": "Q-A04",
+        "r_ohm": 0.0055,
+        "x_ohm": 0.0025,
+        "iMax_A": 350
+      },
+      {
+        "id": "L-A05",
+        "name": "Alimentador A05 – Compresores CO₂ y limpieza CIP",
+        "from": "TG",
+        "to": "B-A05",
+        "kind": "alimentador",
+        "breaker": "Q-A05",
+        "r_ohm": 0.005,
+        "x_ohm": 0.0024,
+        "iMax_A": 340
+      },
+      {
+        "id": "L-A06",
+        "name": "Alimentador A06 – Ventilación y servicios auxiliares",
+        "from": "TG",
+        "to": "B-A06",
+        "kind": "alimentador",
+        "breaker": "Q-A06",
+        "r_ohm": 0.004,
+        "x_ohm": 0.002,
+        "iMax_A": 400
+      }
+    ]
+  },
+  "breakers": [
+    {
+      "id": "Q-MT",
+      "name": "Interruptor de MT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BT",
+      "name": "Interruptor general BT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A01",
+      "name": "Interruptor alimentador A01",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A02",
+      "name": "Interruptor alimentador A02",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A03",
+      "name": "Interruptor alimentador A03",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A04",
+      "name": "Interruptor alimentador A04",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A05",
+      "name": "Interruptor alimentador A05",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A06",
+      "name": "Interruptor alimentador A06",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BC",
+      "name": "Interruptor del banco de condensadores",
+      "normal": "cerrado"
+    }
+  ],
+  "meters": [
+    {
+      "id": "PM-00",
+      "name": "Tablero General (TG)",
+      "branch": "B-QBT",
+      "end": "to",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-01",
+      "name": "Refrigeración y glicol",
+      "branch": "L-A01",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-02",
+      "name": "Molienda y cocción",
+      "branch": "L-A02",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-03",
+      "name": "Bombeo y filtrado",
+      "branch": "L-A03",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-04",
+      "name": "Embotellado",
+      "branch": "L-A04",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-05",
+      "name": "CO₂ y CIP",
+      "branch": "L-A05",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-06",
+      "name": "Ventilación y auxiliares",
+      "branch": "L-A06",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "SUM-MT",
+      "name": "Suministro equivalente MT (calculado)",
+      "branch": "B-QMT",
+      "end": "from",
+      "voltageRef": "bus",
+      "visible": false
+    }
+  ],
+  "capacitorBank": {
+    "id": "BC1",
+    "name": "Banco de condensadores 600 kvar (440 V)",
+    "bus": "TG",
+    "breaker": "Q-BC",
+    "steps": 12,
+    "stepKvar": 50,
+    "vRated_V": 440,
+    "controller": {
+      "mode": "manual",
+      "targetPf": 0.96,
+      "meter": "PM-00",
+      "deadband_kvar": 25,
+      "dwell_s": 30,
+      "reconnectLockout_s": 180
+    }
+  },
+  "startMethods": {
+    "directo": {
+      "name": "Arranque directo",
+      "kI": 6,
+      "pf": 0.3,
+      "duration_s": 5
+    },
+    "estrella-triangulo": {
+      "name": "Estrella-triángulo",
+      "kI": 2,
+      "pf": 0.35,
+      "duration_s": 6
+    },
+    "arrancador-suave": {
+      "name": "Arrancador suave",
+      "kI": 3,
+      "pf": 0.4,
+      "duration_s": 10
+    },
+    "variador": {
+      "name": "Variador de frecuencia",
+      "kI": 1,
+      "pf": 0.9,
+      "duration_s": 15
+    }
+  },
+  "loads": [
+    {
+      "id": "A01-R1",
+      "name": "Compresor amoniaco/glicol 1",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.88,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A01-R2",
+      "name": "Compresor amoniaco/glicol 2",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.88,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A01-R3",
+      "name": "Compresor amoniaco/glicol 3",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.88,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A01-R4",
+      "name": "Compresor amoniaco/glicol 4",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 132,
+      "pfN": 0.88,
+      "etaN": 0.95,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A02-M1",
+      "name": "Molino de malta 1",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 75,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "molienda"
+    },
+    {
+      "id": "A02-M2",
+      "name": "Molino de malta 2",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 75,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "molienda"
+    },
+    {
+      "id": "A02-M3",
+      "name": "Molino de malta 3",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 75,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "molienda"
+    },
+    {
+      "id": "A02-A1",
+      "name": "Agitador macerador 1",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 45,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "molienda"
+    },
+    {
+      "id": "A02-A2",
+      "name": "Agitador macerador 2",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 45,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "molienda"
+    },
+    {
+      "id": "A03-B1",
+      "name": "Bomba de mosto y filtrado 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A03-B2",
+      "name": "Bomba de mosto y filtrado 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A03-B3",
+      "name": "Bomba de mosto y filtrado 3",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A03-B4",
+      "name": "Bomba de mosto y filtrado 4",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A03-B5",
+      "name": "Bomba de mosto y filtrado 5",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A03-B6",
+      "name": "Bomba de mosto y filtrado 6",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 30,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A04-E1",
+      "name": "Línea de embotellado 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E2",
+      "name": "Línea de embotellado 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E3",
+      "name": "Línea de embotellado 3",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E4",
+      "name": "Línea de embotellado 4",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E5",
+      "name": "Pasteurizador túnel 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E6",
+      "name": "Pasteurizador túnel 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E7",
+      "name": "Etiquetadora y empacadora 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "embotellado"
+    },
+    {
+      "id": "A04-E8",
+      "name": "Etiquetadora y empacadora 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 18.5,
+      "pfN": 0.83,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "embotellado"
+    },
+    {
+      "id": "A05-C1",
+      "name": "Compresor de CO₂ 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 55,
+      "pfN": 0.86,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "co2"
+    },
+    {
+      "id": "A05-C2",
+      "name": "Compresor de CO₂ 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 55,
+      "pfN": 0.86,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "co2"
+    },
+    {
+      "id": "A05-L1",
+      "name": "Bomba CIP sala cocción 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.85,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "cip"
+    },
+    {
+      "id": "A05-L2",
+      "name": "Bomba CIP sala cocción 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.85,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "cip"
+    },
+    {
+      "id": "A06-V1",
+      "name": "Extractor nave cocción 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V2",
+      "name": "Extractor nave cocción 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V3",
+      "name": "Torre de enfriamiento 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V4",
+      "name": "Torre de enfriamiento 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 15,
+      "pfN": 0.84,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-AUX",
+      "name": "Tratamiento de agua y servicios auxiliares",
+      "feeder": "L-A06",
+      "kind": "agregada",
+      "pCon_kW": 140,
+      "pf": 0.95,
+      "etaN": null,
+      "model": "P",
+      "process": "servicios"
+    }
+  ],
+  "processes": [
+    {
+      "id": "refrigeracion",
+      "name": "Refrigeración y glicol",
+      "critical": true
+    },
+    {
+      "id": "molienda",
+      "name": "Molienda y cocción",
+      "critical": true
+    },
+    {
+      "id": "bombeo",
+      "name": "Bombeo y filtrado",
+      "critical": true
+    },
+    {
+      "id": "embotellado",
+      "name": "Embotellado",
+      "critical": true
+    },
+    {
+      "id": "co2",
+      "name": "Recuperación CO₂",
+      "critical": false
+    },
+    {
+      "id": "cip",
+      "name": "Limpieza CIP",
+      "critical": false
+    },
+    {
+      "id": "ventilacion",
+      "name": "Ventilación y torres",
+      "critical": false
+    },
+    {
+      "id": "servicios",
+      "name": "Tratamiento de agua y aux.",
+      "critical": false
+    }
+  ],
+  "production": {
+    "unit": "hL",
+    "capacity_per_h": 160,
+    "rule": "min-disponibilidad-critica"
+  },
+  "shifts": [
+    {
+      "id": "turno-1",
+      "start": "00:00",
+      "end": "08:00"
+    },
+    {
+      "id": "turno-2",
+      "start": "08:00",
+      "end": "16:00"
+    },
+    {
+      "id": "turno-3",
+      "start": "16:00",
+      "end": "24:00"
+    }
+  ],
+  "environment": {
+    "climate": "Templado de valle",
+    "tempMean_C": 21.5,
+    "tempAmp_C": 5.5,
+    "tempMinHour": 5,
+    "tempDrift_C": 1.4,
+    "tempRefLow_C": 14,
+    "tempRefSpan_C": 16
+  },
+  "profile": {
+    "stopLabel": "Limpieza CIP",
+    "stopWindows": {
+      "laborable": [
+        [
+          5,
+          6
+        ],
+        [
+          21,
+          22
+        ]
+      ],
+      "sabado": [
+        [
+          13,
+          14
+        ]
+      ],
+      "domingo": []
+    },
+    "schedule": {
+      "laborable": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 105
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 145
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 130
+        }
+      ],
+      "sabado": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 110
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 90
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 60
+        }
+      ],
+      "domingo": [
+        {
+          "fromHour": 0,
+          "toHour": 24,
+          "rate_per_h": 0
+        }
+      ]
+    },
+    "processes": {
+      "refrigeracion": {
+        "kind": "cooling",
+        "minUnits": 2,
+        "baseDemand": 0.36,
+        "tempWeight": 0.28,
+        "prodWeight": 0.32,
+        "xBase": 0.68,
+        "xTemp": 0.14,
+        "xProd": 0.14,
+        "cycleAmp": 0.06,
+        "cyclePeriod_s": 2400
+      },
+      "molienda": {
+        "kind": "batch",
+        "xBase": 0.56,
+        "xProd": 0.2,
+        "xWave": 0.16,
+        "cyclePeriod_s": 3600,
+        "phaseOffset_s": 600
+      },
+      "bombeo": {
+        "kind": "production",
+        "affinity": true,
+        "affinityExp": 2.4,
+        "xBase": 0.36,
+        "xSpan": 0.56
+      },
+      "embotellado": {
+        "kind": "production",
+        "xBase": 0.64,
+        "xSpan": 0.28
+      },
+      "co2": {
+        "kind": "air",
+        "minUnits": 1,
+        "secondThreshold": 0.55,
+        "xBase": 0.58,
+        "xProd": 0.26,
+        "xIdle": 0.35,
+        "dutyAmp": 0.1,
+        "cyclePeriod_s": 1200
+      },
+      "cip": {
+        "kind": "stop-only",
+        "xBase": 0.86
+      },
+      "ventilacion": {
+        "kind": "ventilation",
+        "minUnits": 1,
+        "affinity": true,
+        "affinityExp": 2.2,
+        "xBase": 0.45,
+        "xTemp": 0.24,
+        "xAct": 0.22
+      },
+      "servicios": {
+        "kind": "auxiliary",
+        "uBase": 0.4,
+        "uAct": 0.36,
+        "uTemp": 0.14,
+        "idleActivity": 0.18
+      }
+    }
+  },
+  "limits": {
+    "warn_pct": 90,
+    "overloadAbove_pct": 100,
+    "overloadDelay_s": 300,
+    "severeUndervoltage_pu": 0.7,
+    "undervoltage_pu": 0.95,
+    "overvoltage_pu": 1.05
+  },
+  "solver": {
+    "tol_pu": 0.000001,
+    "maxIter": 50
+  },
+  "initialState": {
+    "loadState": "apagado",
+    "x": 1,
+    "u": 1,
+    "bankSteps": 0
+  }
+}

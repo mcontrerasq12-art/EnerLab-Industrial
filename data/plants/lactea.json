@@ -1,0 +1,870 @@
+{
+  "schemaVersion": "1.0.0",
+  "plantId": "lactea",
+  "configVersion": "0.1.0",
+  "name": "Planta piloto láctea",
+  "status": "habilitada",
+  "fictitious": true,
+  "grid": {
+    "f_Hz": 60,
+    "vPrimary_kV": 22.9,
+    "model": "rigida",
+    "thevenin": {
+      "scc_MVA": 250,
+      "xr": 10
+    }
+  },
+  "transformer": {
+    "id": "T1",
+    "branch": "T1",
+    "sn_kVA": 1600,
+    "v1_kV": 22.9,
+    "v2_V": 380,
+    "uk_pct": 6,
+    "r_pct": 1,
+    "pNoLoad_kW": 2.5,
+    "qMagnetizing_kvar": 0,
+    "tap_pct": 0
+  },
+  "network": {
+    "nodes": [
+      {
+        "id": "RED",
+        "name": "Red pública (equivalente)",
+        "side": "MT"
+      },
+      {
+        "id": "MT",
+        "name": "Barra MT 22,9 kV",
+        "side": "MT"
+      },
+      {
+        "id": "T1P",
+        "name": "T1 bornes primarios",
+        "side": "MT"
+      },
+      {
+        "id": "T1S",
+        "name": "T1 bornes secundarios",
+        "side": "BT"
+      },
+      {
+        "id": "TG",
+        "name": "Barra tablero general TG",
+        "side": "BT"
+      },
+      {
+        "id": "B-A01",
+        "name": "Barra de carga A01",
+        "side": "BT"
+      },
+      {
+        "id": "B-A02",
+        "name": "Barra de carga A02",
+        "side": "BT"
+      },
+      {
+        "id": "B-A03",
+        "name": "Barra de carga A03",
+        "side": "BT"
+      },
+      {
+        "id": "B-A04",
+        "name": "Barra de carga A04",
+        "side": "BT"
+      },
+      {
+        "id": "B-A05",
+        "name": "Barra de carga A05",
+        "side": "BT"
+      },
+      {
+        "id": "B-A06",
+        "name": "Barra de carga A06",
+        "side": "BT"
+      }
+    ],
+    "branches": [
+      {
+        "id": "B-RED",
+        "from": "RED",
+        "to": "MT",
+        "kind": "red"
+      },
+      {
+        "id": "B-QMT",
+        "from": "MT",
+        "to": "T1P",
+        "kind": "enlace",
+        "breaker": "Q-MT"
+      },
+      {
+        "id": "T1",
+        "from": "T1P",
+        "to": "T1S",
+        "kind": "transformador"
+      },
+      {
+        "id": "B-QBT",
+        "from": "T1S",
+        "to": "TG",
+        "kind": "enlace",
+        "breaker": "Q-BT"
+      },
+      {
+        "id": "L-A01",
+        "name": "Alimentador A01 – Compresores frigoríficos",
+        "from": "TG",
+        "to": "B-A01",
+        "kind": "alimentador",
+        "breaker": "Q-A01",
+        "r_ohm": 0.002,
+        "x_ohm": 0.0015,
+        "iMax_A": 1000
+      },
+      {
+        "id": "L-A02",
+        "name": "Alimentador A02 – Bombas de proceso",
+        "from": "TG",
+        "to": "B-A02",
+        "kind": "alimentador",
+        "breaker": "Q-A02",
+        "r_ohm": 0.004,
+        "x_ohm": 0.002,
+        "iMax_A": 450
+      },
+      {
+        "id": "L-A03",
+        "name": "Alimentador A03 – Compresores de aire",
+        "from": "TG",
+        "to": "B-A03",
+        "kind": "alimentador",
+        "breaker": "Q-A03",
+        "r_ohm": 0.004,
+        "x_ohm": 0.002,
+        "iMax_A": 400
+      },
+      {
+        "id": "L-A04",
+        "name": "Alimentador A04 – Motores de envasado",
+        "from": "TG",
+        "to": "B-A04",
+        "kind": "alimentador",
+        "breaker": "Q-A04",
+        "r_ohm": 0.008,
+        "x_ohm": 0.003,
+        "iMax_A": 200
+      },
+      {
+        "id": "L-A05",
+        "name": "Alimentador A05 – Bombas de limpieza CIP",
+        "from": "TG",
+        "to": "B-A05",
+        "kind": "alimentador",
+        "breaker": "Q-A05",
+        "r_ohm": 0.007,
+        "x_ohm": 0.003,
+        "iMax_A": 200
+      },
+      {
+        "id": "L-A06",
+        "name": "Alimentador A06 – Ventiladores y servicios auxiliares",
+        "from": "TG",
+        "to": "B-A06",
+        "kind": "alimentador",
+        "breaker": "Q-A06",
+        "r_ohm": 0.004,
+        "x_ohm": 0.002,
+        "iMax_A": 400
+      }
+    ]
+  },
+  "breakers": [
+    {
+      "id": "Q-MT",
+      "name": "Interruptor de MT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BT",
+      "name": "Interruptor general BT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A01",
+      "name": "Interruptor alimentador A01",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A02",
+      "name": "Interruptor alimentador A02",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A03",
+      "name": "Interruptor alimentador A03",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A04",
+      "name": "Interruptor alimentador A04",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A05",
+      "name": "Interruptor alimentador A05",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A06",
+      "name": "Interruptor alimentador A06",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BC",
+      "name": "Interruptor del banco de condensadores",
+      "normal": "cerrado"
+    }
+  ],
+  "meters": [
+    {
+      "id": "PM-00",
+      "name": "Analizador PM-00 (entrada BT al TG)",
+      "branch": "B-QBT",
+      "end": "to",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-01",
+      "name": "Analizador PM-01 (cabecera A01)",
+      "branch": "L-A01",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-02",
+      "name": "Analizador PM-02 (cabecera A02)",
+      "branch": "L-A02",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-03",
+      "name": "Analizador PM-03 (cabecera A03)",
+      "branch": "L-A03",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-04",
+      "name": "Analizador PM-04 (cabecera A04)",
+      "branch": "L-A04",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-05",
+      "name": "Analizador PM-05 (cabecera A05)",
+      "branch": "L-A05",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-06",
+      "name": "Analizador PM-06 (cabecera A06)",
+      "branch": "L-A06",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "SUM-MT",
+      "name": "Suministro equivalente MT (calculado, no es analizador)",
+      "branch": "B-QMT",
+      "end": "from",
+      "voltageRef": "bus",
+      "visible": false
+    }
+  ],
+  "capacitorBank": {
+    "id": "BC1",
+    "name": "Banco de condensadores 400 kvar",
+    "bus": "TG",
+    "breaker": "Q-BC",
+    "steps": 8,
+    "stepKvar": 50,
+    "vRated_V": 380,
+    "controller": {
+      "mode": "manual",
+      "targetPf": 0.96,
+      "meter": "PM-00",
+      "deadband_kvar": 25,
+      "dwell_s": 30,
+      "reconnectLockout_s": 180
+    }
+  },
+  "startMethods": {
+    "directo": {
+      "name": "Arranque directo",
+      "kI": 6,
+      "pf": 0.3,
+      "duration_s": 5
+    },
+    "estrella-triangulo": {
+      "name": "Estrella-triángulo",
+      "kI": 2,
+      "pf": 0.35,
+      "duration_s": 6
+    },
+    "arrancador-suave": {
+      "name": "Arrancador suave",
+      "kI": 3,
+      "pf": 0.4,
+      "duration_s": 10
+    },
+    "variador": {
+      "name": "Variador de frecuencia",
+      "kI": 1,
+      "pf": 0.9,
+      "duration_s": 15
+    }
+  },
+  "loads": [
+    {
+      "id": "A01-M1",
+      "name": "Compresor frigorífico 1",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 110,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A01-M2",
+      "name": "Compresor frigorífico 2",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 110,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A01-M3",
+      "name": "Compresor frigorífico 3",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 110,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A01-M4",
+      "name": "Compresor frigorífico 4",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 110,
+      "pfN": 0.87,
+      "etaN": 0.95,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "arrancador-suave",
+      "process": "refrigeracion"
+    },
+    {
+      "id": "A02-B1",
+      "name": "Bomba de proceso 1",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B2",
+      "name": "Bomba de proceso 2",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B3",
+      "name": "Bomba de proceso 3",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B4",
+      "name": "Bomba de proceso 4",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B5",
+      "name": "Bomba de proceso 5",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B6",
+      "name": "Bomba de proceso 6",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B7",
+      "name": "Bomba de proceso 7",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A02-B8",
+      "name": "Bomba de proceso 8",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "bombeo"
+    },
+    {
+      "id": "A03-C1",
+      "name": "Compresor de aire 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 75,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "aire"
+    },
+    {
+      "id": "A03-C2",
+      "name": "Compresor de aire 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 75,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "aire"
+    },
+    {
+      "id": "A04-E1",
+      "name": "Motor de envasado 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E2",
+      "name": "Motor de envasado 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E3",
+      "name": "Motor de envasado 3",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E4",
+      "name": "Motor de envasado 4",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E5",
+      "name": "Motor de envasado 5",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E6",
+      "name": "Motor de envasado 6",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E7",
+      "name": "Motor de envasado 7",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E8",
+      "name": "Motor de envasado 8",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E9",
+      "name": "Motor de envasado 9",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A04-E10",
+      "name": "Motor de envasado 10",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 7.5,
+      "pfN": 0.82,
+      "etaN": 0.9,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "envasado"
+    },
+    {
+      "id": "A05-L1",
+      "name": "Bomba de limpieza CIP 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.86,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "cip"
+    },
+    {
+      "id": "A05-L2",
+      "name": "Bomba de limpieza CIP 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.86,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "cip"
+    },
+    {
+      "id": "A06-V1",
+      "name": "Ventilador 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V2",
+      "name": "Ventilador 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V3",
+      "name": "Ventilador 3",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V4",
+      "name": "Ventilador 4",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V5",
+      "name": "Ventilador 5",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V6",
+      "name": "Ventilador 6",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V7",
+      "name": "Ventilador 7",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-V8",
+      "name": "Ventilador 8",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 11,
+      "pfN": 0.84,
+      "etaN": 0.91,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A06-AUX",
+      "name": "Servicios auxiliares agrupados",
+      "feeder": "L-A06",
+      "kind": "agregada",
+      "pCon_kW": 100,
+      "pf": 0.95,
+      "etaN": null,
+      "model": "P",
+      "process": "servicios"
+    }
+  ],
+  "processes": [
+    {
+      "id": "refrigeracion",
+      "name": "Refrigeración",
+      "critical": true
+    },
+    {
+      "id": "bombeo",
+      "name": "Bombeo de proceso",
+      "critical": true
+    },
+    {
+      "id": "aire",
+      "name": "Aire comprimido",
+      "critical": true
+    },
+    {
+      "id": "envasado",
+      "name": "Envasado",
+      "critical": true
+    },
+    {
+      "id": "cip",
+      "name": "Limpieza CIP",
+      "critical": false
+    },
+    {
+      "id": "ventilacion",
+      "name": "Ventilación",
+      "critical": false
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios auxiliares",
+      "critical": false
+    }
+  ],
+  "production": {
+    "unit": "L",
+    "capacity_per_h": 10000,
+    "rule": "min-disponibilidad-critica"
+  },
+  "shifts": [
+    {
+      "id": "turno-1",
+      "start": "00:00",
+      "end": "08:00"
+    },
+    {
+      "id": "turno-2",
+      "start": "08:00",
+      "end": "16:00"
+    },
+    {
+      "id": "turno-3",
+      "start": "16:00",
+      "end": "24:00"
+    }
+  ],
+  "limits": {
+    "warn_pct": 90,
+    "overloadAbove_pct": 100,
+    "overloadDelay_s": 300,
+    "severeUndervoltage_pu": 0.7,
+    "undervoltage_pu": 0.95,
+    "overvoltage_pu": 1.05
+  },
+  "solver": {
+    "tol_pu": 0.000001,
+    "maxIter": 50
+  },
+  "initialState": {
+    "loadState": "apagado",
+    "x": 1,
+    "u": 1,
+    "bankSteps": 0
+  }
+}

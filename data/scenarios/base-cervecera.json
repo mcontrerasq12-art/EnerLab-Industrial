@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "base-cervecera",
+  "plantId": "cervecera",
+  "plantConfigVersion": "0.1.0",
+  "title": "Operación base — Planta Cervecera (calendario semanal)",
+  "description": "Operación típica con perfil semanal de la planta cervecera (2 000 kVA, 440 V): lotes de molienda/cocción, refrigeración de bodegas, ventanas CIP y paro de línea dominical.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260303,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "auto"
+    },
+    {
+      "path": "capacitorBank.controller.targetPf",
+      "value": 0.96
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "auto",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    }
+  ]
+}

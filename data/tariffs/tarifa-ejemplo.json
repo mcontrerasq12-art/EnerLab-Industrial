@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "tariffId": "tarifa-ejemplo-mt-didactica",
+  "name": "Tarifa industrial didáctica de ejemplo (NO vigente)",
+  "fictitious": true,
+  "disclaimer": "Precios ficticios de ejemplo con fines exclusivamente didácticos. No corresponden a pliegos tarifarios vigentes ni constituyen una factura comercial.",
+  "currency": "S/",
+  "billingPoint": "SUM-MT",
+  "demandBasis": "punta",
+  "peakHours": {
+    "startHour": 18,
+    "endHour": 23,
+    "label": "Horario punta didáctico (18:00–23:00, ejemplo no vigente)"
+  },
+  "t_HP_S_per_kWh": 0.42,
+  "t_FP_S_per_kWh": 0.26,
+  "t_D_S_per_kW": 48.5,
+  "alpha": 0.3,
+  "t_Q_S_per_kvarh": 0.055
+}

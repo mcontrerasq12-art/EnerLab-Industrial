@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "reto-cervecera-demanda",
+  "plantId": "cervecera",
+  "plantConfigVersion": "0.1.0",
+  "title": "Reto · Gestión de máxima demanda en horario punta",
+  "description": "La planta cervecera (2 000 kVA, 440 V) inicia sin compensación reactiva. Controle el factor de potencia y mantenga la demanda máxima en horario punta (18:00–23:00) dentro del límite objetivo sin sacrificar la producción diaria de 2 805 hL.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260303,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "manual"
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "manual",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    },
+    {
+      "t_s": 0,
+      "type": "bank.steps",
+      "target": "BC1",
+      "params": {
+        "steps": 0
+      }
+    }
+  ],
+  "challenge": {
+    "mode": "guiado",
+    "requires": [],
+    "objectives": [
+      {
+        "id": "obj-fp",
+        "label": "FP medio equivalente PM-00 ≥ 0,95",
+        "metric": "pfMean_PM00",
+        "operator": ">=",
+        "value": 0.95
+      },
+      {
+        "id": "obj-dmax",
+        "label": "Demanda máxima en punta SUM-MT ≤ 1 300 kW",
+        "metric": "maxDemandPunta_SUMMT_kW",
+        "operator": "<=",
+        "value": 1300
+      },
+      {
+        "id": "obj-prod",
+        "label": "Producción real ≥ 2 800 hL",
+        "metric": "productionActual",
+        "operator": ">=",
+        "value": 2800
+      },
+      {
+        "id": "obj-trips",
+        "label": "Cero disparos de protección",
+        "metric": "tripsCount",
+        "operator": "==",
+        "value": 0
+      }
+    ]
+  }
+}

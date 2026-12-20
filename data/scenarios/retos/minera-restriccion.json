@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "reto-minera-restriccion",
+  "plantId": "minera",
+  "plantConfigVersion": "0.1.0",
+  "title": "Reto · Restricción de tensión y protección de cargas críticas",
+  "description": "La concentradora minera (4 000 kVA, 690 V) enfrenta una caída de tensión externa de la red pública a 0,94 pu entre las 10:00 y 16:00. Sostenga la tensión en barras BT ≥ 0,90 pu y garantice la operación continua de drenaje, ventilación interior y producción.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260305,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "manual"
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "manual",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    },
+    {
+      "t_s": 0,
+      "type": "bank.steps",
+      "target": "BC1",
+      "params": {
+        "steps": 0
+      }
+    },
+    {
+      "t_s": 36000,
+      "type": "grid.voltage",
+      "target": "RED",
+      "params": {
+        "vPu": 0.94
+      }
+    },
+    {
+      "t_s": 57600,
+      "type": "grid.voltage",
+      "target": "RED",
+      "params": {
+        "vPu": 1
+      }
+    }
+  ],
+  "challenge": {
+    "mode": "guiado",
+    "requires": [],
+    "objectives": [
+      {
+        "id": "obj-v",
+        "label": "Tensión mínima en barras BT ≥ 0,90 pu",
+        "metric": "minBusVoltage_pu",
+        "operator": ">=",
+        "value": 0.9
+      },
+      {
+        "id": "obj-fp",
+        "label": "FP medio equivalente PM-00 ≥ 0,94",
+        "metric": "pfMean_PM00",
+        "operator": ">=",
+        "value": 0.94
+      },
+      {
+        "id": "obj-prod",
+        "label": "Producción real ≥ 4 680 t",
+        "metric": "productionActual",
+        "operator": ">=",
+        "value": 4680
+      },
+      {
+        "id": "obj-trips",
+        "label": "Cero disparos de protección",
+        "metric": "tripsCount",
+        "operator": "==",
+        "value": 0
+      }
+    ]
+  }
+}

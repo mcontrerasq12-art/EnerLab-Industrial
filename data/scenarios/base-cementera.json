@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "base-cementera",
+  "plantId": "cementera",
+  "plantConfigVersion": "0.1.0",
+  "title": "Operación base — Planta Cementera (calendario semanal)",
+  "description": "Operación típica de sección equivalente de molienda y despacho cementero (2 500 kVA, 480 V): motores pesados de trituración y molino de bolas, inspección diaria de filtros y mantenimiento dominical.",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260304,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "auto"
+    },
+    {
+      "path": "capacitorBank.controller.targetPf",
+      "value": 0.96
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "auto",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "reto-lactea-compensacion",
+  "plantId": "lactea",
+  "plantConfigVersion": "0.1.0",
+  "title": "Reto · Compensación reactiva sin afectar producción",
+  "description": "La planta láctea inicia con el banco BC1 desconectado (modo manual, 0 etapas). Optimice la compensación reactiva en 24 h para mejorar el FP y reducir el exceso reactivo manteniendo la producción íntegra (criterio P-8).",
+  "start": "2026-03-02T00:00:00-05:00",
+  "duration_s": 86400,
+  "seed": 20260302,
+  "step_s": 10,
+  "logInterval_s": 60,
+  "tariffRef": "tarifa-ejemplo",
+  "requestedProduction": [],
+  "overrides": [
+    {
+      "path": "capacitorBank.controller.mode",
+      "value": "manual"
+    }
+  ],
+  "events": [
+    {
+      "t_s": 0,
+      "type": "bank.mode",
+      "target": "BC1",
+      "params": {
+        "mode": "manual",
+        "meter": "PM-00",
+        "targetPf": 0.96
+      }
+    },
+    {
+      "t_s": 0,
+      "type": "bank.steps",
+      "target": "BC1",
+      "params": {
+        "steps": 0
+      }
+    }
+  ],
+  "challenge": {
+    "mode": "guiado",
+    "requires": [],
+    "objectives": [
+      {
+        "id": "obj-fp",
+        "label": "FP medio equivalente PM-00 ≥ 0,95",
+        "metric": "pfMean_PM00",
+        "operator": ">=",
+        "value": 0.95
+      },
+      {
+        "id": "obj-qexc",
+        "label": "Reactiva inductiva excedente SUM-MT ≤ 600 kvarh",
+        "metric": "qExcess_SUMMT_kvarh",
+        "operator": "<=",
+        "value": 600
+      },
+      {
+        "id": "obj-prod",
+        "label": "Producción real ≥ 178 500 L (sin recortar proceso)",
+        "metric": "productionActual",
+        "operator": ">=",
+        "value": 178500
+      },
+      {
+        "id": "obj-trips",
+        "label": "Cero disparos de protección",
+        "metric": "tripsCount",
+        "operator": "==",
+        "value": 0
+      }
+    ]
+  }
+}

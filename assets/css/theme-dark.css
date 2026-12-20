@@ -1,0 +1,39 @@
+/* EnerLab Industrial — Tema oscuro (sala de control industrial, contraste AA) */
+:root, [data-theme="dark"] {
+  --bg-app: #0b111a;
+  --bg-surface: #121b28;
+  --bg-elevated: #182334;
+  --bg-subtle: #0f1724;
+  --bg-hover: #1e2d42;
+  --border: #253449;
+  --border-strong: #364b68;
+
+  --text-primary: #edf2f7;
+  --text-secondary: #b6c4d6;
+  --text-muted: #8497b0;
+
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --off: #94a3b8;
+  --off-soft: rgba(148, 163, 184, 0.14);
+
+  --scada-bg: #0a1019;
+  --scada-grid: #162233;
+  --scada-mt: #f59e0b;
+  --scada-bt: #38bdf8;
+  --scada-ok: #34d399;
+  --scada-off: #475569;
+  --scada-trip: #ef4444;
+  --scada-card: #131e2e;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

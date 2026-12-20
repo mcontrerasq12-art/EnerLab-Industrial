@@ -1,0 +1,822 @@
+{
+  "schemaVersion": "1.0.0",
+  "plantId": "cementera",
+  "configVersion": "0.1.0",
+  "name": "Planta Cementera",
+  "status": "habilitada",
+  "fictitious": true,
+  "grid": {
+    "f_Hz": 60,
+    "vPrimary_kV": 22.9,
+    "model": "rigida",
+    "thevenin": {
+      "scc_MVA": 350,
+      "xr": 10
+    }
+  },
+  "transformer": {
+    "id": "T1",
+    "branch": "T1",
+    "sn_kVA": 2500,
+    "v1_kV": 22.9,
+    "v2_V": 480,
+    "uk_pct": 6.5,
+    "r_pct": 0.95,
+    "pNoLoad_kW": 3.8,
+    "qMagnetizing_kvar": 0,
+    "tap_pct": 0
+  },
+  "network": {
+    "nodes": [
+      {
+        "id": "RED",
+        "name": "Red pública (equivalente)",
+        "side": "MT"
+      },
+      {
+        "id": "MT",
+        "name": "Barra MT 22,9 kV",
+        "side": "MT"
+      },
+      {
+        "id": "T1P",
+        "name": "T1 bornes primarios",
+        "side": "MT"
+      },
+      {
+        "id": "T1S",
+        "name": "T1 bornes secundarios",
+        "side": "BT"
+      },
+      {
+        "id": "TG",
+        "name": "Barra tablero general TG (480 V)",
+        "side": "BT"
+      },
+      {
+        "id": "B-A01",
+        "name": "Barra A01 · Trituración",
+        "side": "BT"
+      },
+      {
+        "id": "B-A02",
+        "name": "Barra A02 · Molienda cemento",
+        "side": "BT"
+      },
+      {
+        "id": "B-A03",
+        "name": "Barra A03 · Ventilación y filtros",
+        "side": "BT"
+      },
+      {
+        "id": "B-A04",
+        "name": "Barra A04 · Transporte y fajas",
+        "side": "BT"
+      },
+      {
+        "id": "B-A05",
+        "name": "Barra A05 · Aire y silos",
+        "side": "BT"
+      },
+      {
+        "id": "B-A06",
+        "name": "Barra A06 · Ensacado y aux.",
+        "side": "BT"
+      }
+    ],
+    "branches": [
+      {
+        "id": "B-RED",
+        "from": "RED",
+        "to": "MT",
+        "kind": "red"
+      },
+      {
+        "id": "B-QMT",
+        "from": "MT",
+        "to": "T1P",
+        "kind": "enlace",
+        "breaker": "Q-MT"
+      },
+      {
+        "id": "T1",
+        "from": "T1P",
+        "to": "T1S",
+        "kind": "transformador"
+      },
+      {
+        "id": "B-QBT",
+        "from": "T1S",
+        "to": "TG",
+        "kind": "enlace",
+        "breaker": "Q-BT"
+      },
+      {
+        "id": "L-A01",
+        "name": "Alimentador A01 – Trituración primaria y secundaria",
+        "from": "TG",
+        "to": "B-A01",
+        "kind": "alimentador",
+        "breaker": "Q-A01",
+        "r_ohm": 0.002,
+        "x_ohm": 0.0016,
+        "iMax_A": 950
+      },
+      {
+        "id": "L-A02",
+        "name": "Alimentador A02 – Molienda de cemento (molino de bolas)",
+        "from": "TG",
+        "to": "B-A02",
+        "kind": "alimentador",
+        "breaker": "Q-A02",
+        "r_ohm": 0.0018,
+        "x_ohm": 0.0015,
+        "iMax_A": 1150
+      },
+      {
+        "id": "L-A03",
+        "name": "Alimentador A03 – Ventilación de tiro y filtros de mangas",
+        "from": "TG",
+        "to": "B-A03",
+        "kind": "alimentador",
+        "breaker": "Q-A03",
+        "r_ohm": 0.003,
+        "x_ohm": 0.002,
+        "iMax_A": 700
+      },
+      {
+        "id": "L-A04",
+        "name": "Alimentador A04 – Fajas transportadoras y elevadores",
+        "from": "TG",
+        "to": "B-A04",
+        "kind": "alimentador",
+        "breaker": "Q-A04",
+        "r_ohm": 0.0042,
+        "x_ohm": 0.0022,
+        "iMax_A": 460
+      },
+      {
+        "id": "L-A05",
+        "name": "Alimentador A05 – Compresores de silos y transporte neumático",
+        "from": "TG",
+        "to": "B-A05",
+        "kind": "alimentador",
+        "breaker": "Q-A05",
+        "r_ohm": 0.0048,
+        "x_ohm": 0.0024,
+        "iMax_A": 350
+      },
+      {
+        "id": "L-A06",
+        "name": "Alimentador A06 – Ensacado, despacho y auxiliares",
+        "from": "TG",
+        "to": "B-A06",
+        "kind": "alimentador",
+        "breaker": "Q-A06",
+        "r_ohm": 0.0038,
+        "x_ohm": 0.002,
+        "iMax_A": 430
+      }
+    ]
+  },
+  "breakers": [
+    {
+      "id": "Q-MT",
+      "name": "Interruptor de MT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BT",
+      "name": "Interruptor general BT",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A01",
+      "name": "Interruptor alimentador A01",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A02",
+      "name": "Interruptor alimentador A02",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A03",
+      "name": "Interruptor alimentador A03",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A04",
+      "name": "Interruptor alimentador A04",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A05",
+      "name": "Interruptor alimentador A05",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-A06",
+      "name": "Interruptor alimentador A06",
+      "normal": "cerrado"
+    },
+    {
+      "id": "Q-BC",
+      "name": "Interruptor del banco de condensadores",
+      "normal": "cerrado"
+    }
+  ],
+  "meters": [
+    {
+      "id": "PM-00",
+      "name": "Tablero General (TG)",
+      "branch": "B-QBT",
+      "end": "to",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-01",
+      "name": "Trituración",
+      "branch": "L-A01",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-02",
+      "name": "Molienda de cemento",
+      "branch": "L-A02",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-03",
+      "name": "Ventilación y filtros",
+      "branch": "L-A03",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-04",
+      "name": "Transporte y fajas",
+      "branch": "L-A04",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-05",
+      "name": "Aire y silos",
+      "branch": "L-A05",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "PM-06",
+      "name": "Ensacado y auxiliares",
+      "branch": "L-A06",
+      "end": "from",
+      "voltageRef": "branch",
+      "visible": true
+    },
+    {
+      "id": "SUM-MT",
+      "name": "Suministro equivalente MT (calculado)",
+      "branch": "B-QMT",
+      "end": "from",
+      "voltageRef": "bus",
+      "visible": false
+    }
+  ],
+  "capacitorBank": {
+    "id": "BC1",
+    "name": "Banco de condensadores 800 kvar (480 V)",
+    "bus": "TG",
+    "breaker": "Q-BC",
+    "steps": 8,
+    "stepKvar": 100,
+    "vRated_V": 480,
+    "controller": {
+      "mode": "manual",
+      "targetPf": 0.96,
+      "meter": "PM-00",
+      "deadband_kvar": 50,
+      "dwell_s": 30,
+      "reconnectLockout_s": 180
+    }
+  },
+  "startMethods": {
+    "directo": {
+      "name": "Arranque directo",
+      "kI": 6,
+      "pf": 0.3,
+      "duration_s": 5
+    },
+    "estrella-triangulo": {
+      "name": "Estrella-triángulo",
+      "kI": 2,
+      "pf": 0.35,
+      "duration_s": 6
+    },
+    "arrancador-suave": {
+      "name": "Arrancador suave",
+      "kI": 3,
+      "pf": 0.4,
+      "duration_s": 10
+    },
+    "variador": {
+      "name": "Variador de frecuencia",
+      "kI": 1,
+      "pf": 0.9,
+      "duration_s": 15
+    }
+  },
+  "loads": [
+    {
+      "id": "A01-T1",
+      "name": "Trituradora primaria de caliza",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 250,
+      "pfN": 0.87,
+      "etaN": 0.955,
+      "p0Factor": 0.46,
+      "q0Factor": 0.54,
+      "start": "arrancador-suave",
+      "process": "trituracion"
+    },
+    {
+      "id": "A01-T2",
+      "name": "Trituradora secundaria de impacto",
+      "feeder": "L-A01",
+      "kind": "motor",
+      "pn_kW": 250,
+      "pfN": 0.87,
+      "etaN": 0.955,
+      "p0Factor": 0.46,
+      "q0Factor": 0.54,
+      "start": "arrancador-suave",
+      "process": "trituracion"
+    },
+    {
+      "id": "A02-M1",
+      "name": "Accionamiento molino de bolas 1",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 315,
+      "pfN": 0.88,
+      "etaN": 0.96,
+      "p0Factor": 0.45,
+      "q0Factor": 0.52,
+      "start": "arrancador-suave",
+      "process": "molienda"
+    },
+    {
+      "id": "A02-M2",
+      "name": "Accionamiento molino de bolas 2",
+      "feeder": "L-A02",
+      "kind": "motor",
+      "pn_kW": 315,
+      "pfN": 0.88,
+      "etaN": 0.96,
+      "p0Factor": 0.45,
+      "q0Factor": 0.52,
+      "start": "arrancador-suave",
+      "process": "molienda"
+    },
+    {
+      "id": "A03-V1",
+      "name": "Ventilador de tiro principal 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.945,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A03-V2",
+      "name": "Ventilador de tiro principal 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.945,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A03-V3",
+      "name": "Ventilador filtro de mangas 1",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.945,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A03-V4",
+      "name": "Ventilador filtro de mangas 2",
+      "feeder": "L-A03",
+      "kind": "motor",
+      "pn_kW": 90,
+      "pfN": 0.86,
+      "etaN": 0.945,
+      "p0Factor": 0.48,
+      "q0Factor": 0.54,
+      "start": "variador",
+      "process": "ventilacion"
+    },
+    {
+      "id": "A04-F1",
+      "name": "Faja alimentación clínker 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "transporte"
+    },
+    {
+      "id": "A04-F2",
+      "name": "Faja alimentación clínker 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "transporte"
+    },
+    {
+      "id": "A04-F3",
+      "name": "Elevador de cangilones 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "transporte"
+    },
+    {
+      "id": "A04-F4",
+      "name": "Elevador de cangilones 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "transporte"
+    },
+    {
+      "id": "A04-F5",
+      "name": "Separador dinámico de cemento 1",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "transporte"
+    },
+    {
+      "id": "A04-F6",
+      "name": "Separador dinámico de cemento 2",
+      "feeder": "L-A04",
+      "kind": "motor",
+      "pn_kW": 37,
+      "pfN": 0.84,
+      "etaN": 0.93,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "variador",
+      "process": "transporte"
+    },
+    {
+      "id": "A05-S1",
+      "name": "Soplador fluidificación silos 1",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 55,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "silos"
+    },
+    {
+      "id": "A05-S2",
+      "name": "Soplador fluidificación silos 2",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 55,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "silos"
+    },
+    {
+      "id": "A05-S3",
+      "name": "Compresor aire de limpieza filtros",
+      "feeder": "L-A05",
+      "kind": "motor",
+      "pn_kW": 55,
+      "pfN": 0.85,
+      "etaN": 0.94,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "estrella-triangulo",
+      "process": "silos"
+    },
+    {
+      "id": "A06-E1",
+      "name": "Ensacadora rotatoria 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ensacado"
+    },
+    {
+      "id": "A06-E2",
+      "name": "Ensacadora rotatoria 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ensacado"
+    },
+    {
+      "id": "A06-E3",
+      "name": "Paletizadora y despacho 1",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ensacado"
+    },
+    {
+      "id": "A06-E4",
+      "name": "Paletizadora y despacho 2",
+      "feeder": "L-A06",
+      "kind": "motor",
+      "pn_kW": 22,
+      "pfN": 0.83,
+      "etaN": 0.92,
+      "p0Factor": 0.5,
+      "q0Factor": 0.55,
+      "start": "directo",
+      "process": "ensacado"
+    },
+    {
+      "id": "A06-AUX",
+      "name": "Alumbrado, laboratorio y auxiliares",
+      "feeder": "L-A06",
+      "kind": "agregada",
+      "pCon_kW": 150,
+      "pf": 0.95,
+      "etaN": null,
+      "model": "P",
+      "process": "servicios"
+    }
+  ],
+  "processes": [
+    {
+      "id": "trituracion",
+      "name": "Trituración",
+      "critical": true
+    },
+    {
+      "id": "molienda",
+      "name": "Molienda de cemento",
+      "critical": true
+    },
+    {
+      "id": "ventilacion",
+      "name": "Ventilación y filtros",
+      "critical": true
+    },
+    {
+      "id": "transporte",
+      "name": "Transporte y fajas",
+      "critical": true
+    },
+    {
+      "id": "silos",
+      "name": "Aire y silos",
+      "critical": false
+    },
+    {
+      "id": "ensacado",
+      "name": "Ensacado y despacho",
+      "critical": false
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios auxiliares",
+      "critical": false
+    }
+  ],
+  "production": {
+    "unit": "t",
+    "capacity_per_h": 90,
+    "rule": "min-disponibilidad-critica"
+  },
+  "shifts": [
+    {
+      "id": "turno-1",
+      "start": "00:00",
+      "end": "08:00"
+    },
+    {
+      "id": "turno-2",
+      "start": "08:00",
+      "end": "16:00"
+    },
+    {
+      "id": "turno-3",
+      "start": "16:00",
+      "end": "24:00"
+    }
+  ],
+  "environment": {
+    "climate": "Árido seco",
+    "tempMean_C": 22,
+    "tempAmp_C": 10,
+    "tempMinHour": 5,
+    "tempDrift_C": 1.6,
+    "tempRefLow_C": 10,
+    "tempRefSpan_C": 24
+  },
+  "profile": {
+    "stopLabel": "Inspección de filtros y molinos",
+    "stopWindows": {
+      "laborable": [
+        [
+          13,
+          14
+        ]
+      ],
+      "sabado": [
+        [
+          13,
+          14
+        ]
+      ],
+      "domingo": []
+    },
+    "schedule": {
+      "laborable": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 65
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 82
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 75
+        }
+      ],
+      "sabado": [
+        {
+          "fromHour": 0,
+          "toHour": 8,
+          "rate_per_h": 65
+        },
+        {
+          "fromHour": 8,
+          "toHour": 16,
+          "rate_per_h": 60
+        },
+        {
+          "fromHour": 16,
+          "toHour": 24,
+          "rate_per_h": 45
+        }
+      ],
+      "domingo": [
+        {
+          "fromHour": 0,
+          "toHour": 24,
+          "rate_per_h": 0
+        }
+      ]
+    },
+    "processes": {
+      "trituracion": {
+        "kind": "production",
+        "xBase": 0.56,
+        "xSpan": 0.34
+      },
+      "molienda": {
+        "kind": "production",
+        "xBase": 0.62,
+        "xSpan": 0.3
+      },
+      "ventilacion": {
+        "kind": "continuous",
+        "minUnits": 2,
+        "affinity": true,
+        "affinityExp": 2,
+        "xIdle": 0.48,
+        "xSpan": 0.42,
+        "xTemp": 0.05
+      },
+      "transporte": {
+        "kind": "production",
+        "xBase": 0.58,
+        "xSpan": 0.32
+      },
+      "silos": {
+        "kind": "air",
+        "minUnits": 1,
+        "secondThreshold": 0.5,
+        "xBase": 0.56,
+        "xProd": 0.28,
+        "xIdle": 0.4,
+        "dutyAmp": 0.09,
+        "cyclePeriod_s": 1200
+      },
+      "ensacado": {
+        "kind": "batch",
+        "xBase": 0.5,
+        "xProd": 0.26,
+        "xWave": 0.14,
+        "cyclePeriod_s": 2400,
+        "phaseOffset_s": 400
+      },
+      "servicios": {
+        "kind": "auxiliary",
+        "uBase": 0.44,
+        "uAct": 0.36,
+        "uTemp": 0.12,
+        "idleActivity": 0.22
+      }
+    }
+  },
+  "limits": {
+    "warn_pct": 90,
+    "overloadAbove_pct": 100,
+    "overloadDelay_s": 300,
+    "severeUndervoltage_pu": 0.7,
+    "undervoltage_pu": 0.95,
+    "overvoltage_pu": 1.05
+  },
+  "solver": {
+    "tol_pu": 0.000001,
+    "maxIter": 50
+  },
+  "initialState": {
+    "loadState": "apagado",
+    "x": 1,
+    "u": 1,
+    "bankSteps": 0
+  }
+}
